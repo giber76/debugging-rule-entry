@@ -6,14 +6,16 @@
 //
 // The trap: state you cannot reproduce — the flaky failure that vanishes
 // the moment you look at it. The move: freeze the failing state before
-// you touch anything, by capturing the exact inputs, the seed and the
-// versions, so the bug becomes replayable. A bug you cannot replay is a
-// bug you cannot fix, and every minute spent guessing at a failure you
-// cannot reproduce is a minute no log line will ever pay back.
+// you touch anything, by snapshotting the exact inputs, the seed and the
+// versions, then replay the failure before changing a line, so the bug
+// becomes replayable. A bug you cannot replay is a bug you cannot fix,
+// and every minute spent guessing at a failure you cannot reproduce is a
+// minute no log line will ever pay back.
 //
-// The rule: "When a bug won't reproduce, freeze the failing state first:
-// capture the exact inputs, seed, and versions, because a bug you cannot
-// replay is a bug you cannot fix."
+// The rule: "Don't chase a ghost bug: freeze the failing state first —
+// snapshot the inputs, seed, and versions, then replay it before
+// changing a line, because a bug you cannot replay is a bug you cannot
+// fix."
 //
 // Run outside the grader, MAKEFUN_OUTPUT_DIR stands in for /output:
 //   mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
@@ -22,7 +24,7 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 const RULE =
-  "When a bug won't reproduce, freeze the failing state first: capture the exact inputs, seed, and versions, because a bug you cannot replay is a bug you cannot fix.";
+  "Don't chase a ghost bug: freeze the failing state first — snapshot the inputs, seed, and versions, then replay it before changing a line, because a bug you cannot replay is a bug you cannot fix.";
 
 // The gate allows 1 to 200 characters. Fail loudly here rather than
 // shipping an over-long line that the sealed scorer would refuse.
